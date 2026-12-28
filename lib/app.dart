@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+﻿import 'package:material_ui/material_ui.dart';
 import 'pages/splash_screen_page.dart';
 import 'pages/onboarding_page.dart';
 import 'pages/login_page.dart';
 import 'pages/signup_page.dart';
 import 'pages/dashboard_page.dart';
+import 'theme/theme_data.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -13,8 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'MedMate',
       debugShowCheckedModeBanner: false,
-      // applies Open Sans to the whole app
-      theme: ThemeData(fontFamily: 'OpenSans'),
+      theme: getApplicationTheme(),
       initialRoute: '/',
       routes: {
         '/': (context) => const SplashPage(),
