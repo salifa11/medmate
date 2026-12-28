@@ -13,6 +13,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'MedMate',
       debugShowCheckedModeBanner: false,
+      // applies Open Sans to the whole app
+      theme: ThemeData(fontFamily: 'OpenSans'),
       initialRoute: '/',
       routes: {
         '/': (context) => const SplashPage(),
