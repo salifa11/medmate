@@ -4,5 +4,6 @@ class AppointmentsPage extends StatelessWidget {
   const AppointmentsPage({super.key});
 
   @override
-  Widget build(BuildContext context) => const Center(child: Text('Appointments'));
+  Widget build(BuildContext context) =>
+      const Center(child: Text('Appointments'));
 }
