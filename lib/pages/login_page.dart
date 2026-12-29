@@ -1,4 +1,5 @@
 ﻿import 'package:material_ui/material_ui.dart';
+
 import '../widgets/my_button_widget.dart';
 import '../widgets/my_textformfield_widget.dart';
 
@@ -18,10 +19,25 @@ class _LoginPageState extends State<LoginPage> {
 
   // Check the fields, then go to the dashboard
   void signIn() {
+    final email = emailController.text.trim();
+    final password = passwordController.text;
+
     setState(() {
-      emailError = emailController.text.isEmpty ? 'Enter your email' : null;
-      passwordError =
-          passwordController.text.isEmpty ? 'Enter your password' : null;
+      if (email.isEmpty) {
+        emailError = 'Enter your email';
+      } else if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+        emailError = 'Enter a valid email';
+      } else {
+        emailError = null;
+      }
+
+      if (password.isEmpty) {
+        passwordError = 'Enter your password';
+      } else if (password.length < 6) {
+        passwordError = 'At least 6 characters';
+      } else {
+        passwordError = null;
+      }
     });
 
     if (emailError == null && passwordError == null) {
