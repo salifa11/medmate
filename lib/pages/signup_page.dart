@@ -1,4 +1,5 @@
 ﻿import 'package:material_ui/material_ui.dart';
+
 import '../widgets/my_button_widget.dart';
 import '../widgets/my_textformfield_widget.dart';
 
@@ -22,13 +23,39 @@ class _SignupPageState extends State<SignupPage> {
 
   // Check the fields, then go to login
   void signUp() {
+    final name = nameController.text.trim();
+    final email = emailController.text.trim();
+    // ignore spaces in the phone number
+    final phone = phoneController.text.replaceAll(' ', '');
+    final password = passwordController.text;
+
     setState(() {
-      nameError = nameController.text.isEmpty ? 'Enter your name' : null;
-      emailError = emailController.text.isEmpty ? 'Enter your email' : null;
-      phoneError = phoneController.text.isEmpty ? 'Enter your phone' : null;
-      passwordError = passwordController.text.length < 6
-          ? 'At least 6 characters'
-          : null;
+      if (name.isEmpty) {
+        nameError = 'Enter your name';
+      } else if (name.length < 3) {
+        nameError = 'Name is too short';
+      } else {
+        nameError = null;
+      }
+
+      if (email.isEmpty) {
+        emailError = 'Enter your email';
+      } else if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+        emailError = 'Enter a valid email';
+      } else {
+        emailError = null;
+      }
+
+      // Nepali mobile number, with or without +977
+      if (phone.isEmpty) {
+        phoneError = 'Enter your phone';
+      } else if (!RegExp(r'^(\+977)?9[678]\d{8}$').hasMatch(phone)) {
+        phoneError = 'Enter a valid mobile number';
+      } else {
+        phoneError = null;
+      }
+
+      passwordError = password.length < 6 ? 'At least 6 characters' : null;
     });
 
     if (nameError == null &&
@@ -92,7 +119,8 @@ class _SignupPageState extends State<SignupPage> {
               const SizedBox(height: 24),
               MyButton(text: 'Sign Up', onPressed: signUp),
               TextButton(
-                onPressed: () => Navigator.pushReplacementNamed(context, '/login'),
+                onPressed: () =>
+                    Navigator.pushReplacementNamed(context, '/login'),
                 child: const Text('Already have an account? Sign In'),
               ),
             ],
